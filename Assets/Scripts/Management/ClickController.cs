@@ -1,6 +1,7 @@
 using Tactics.Commands;
 using Tactics.Core;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ClickController : MonoBehaviour
 {
@@ -8,7 +9,9 @@ public class ClickController : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Mouse.current == null) return;
+
+        if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             SelectObject();
         }
@@ -16,7 +19,8 @@ public class ClickController : MonoBehaviour
 
     private void SelectObject()
     {
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        Vector2 mousePos = Mouse.current.position.ReadValue();
+        Ray ray = Camera.main.ScreenPointToRay(mousePos);
 
         if (Physics.Raycast(ray, out RaycastHit hit))
         {

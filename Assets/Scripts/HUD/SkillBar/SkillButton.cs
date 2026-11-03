@@ -8,7 +8,7 @@ namespace Tactics.SkillBar
     public class SkillButton : MonoBehaviour
     {
         [SerializeField] Button _button;
-        [SerializeField] Image _image;
+        [SerializeField] Image _icon;
 
         public Action<Command> OnButtonClick;
         private Command _myCommand;
@@ -17,7 +17,8 @@ namespace Tactics.SkillBar
         {
             _myCommand = newCommand;
             _button.interactable = true;
-            _image.sprite = newCommand.icon;
+            _icon.sprite = newCommand.icon;
+            _icon.color = _button.colors.normalColor;
 
             gameObject.SetActive(true);
         }
@@ -25,6 +26,8 @@ namespace Tactics.SkillBar
         public void EnableDisable(bool status)
         {
             _button.interactable = status;
+            var iconColor = status ? _button.colors.normalColor : _button.colors.disabledColor;
+            _icon.color = iconColor;
         }
 
         public void SendCommand()

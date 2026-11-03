@@ -1,7 +1,9 @@
 using Tactics.Core;
 using Tactics.Managment;
 using System.Collections;
+
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Tactics.Cameras
 {
@@ -14,25 +16,22 @@ namespace Tactics.Cameras
         private Vector3 _input;
         private bool _isFocusing;
 
-        private void Update()
+        public void OnMove(InputAction.CallbackContext context)
         {
-            GatherInput();
+            var inputRecieved = context.ReadValue<Vector2>();
+
+            var isoMatrix = Matrix4x4.Rotate(Quaternion.Euler(0, 45, 0));
+            _input = isoMatrix.MultiplyPoint3x4(inputRecieved);
+        }
+
+        public void OnMove()
+        {
+            Debug.Log("oi");
         }
 
         private void FixedUpdate()
         {
             Move();
-        }
-
-        private void GatherInput()
-        {
-            Vector3 input = Vector3.zero;
-            input.x = Input.GetAxisRaw("Horizontal");
-            input.z = Input.GetAxisRaw("Vertical");
-            input.Normalize();
-
-            var isoMatrix = Matrix4x4.Rotate(Quaternion.Euler(0, 45, 0));
-            _input = isoMatrix.MultiplyPoint3x4(input);
         }
 
         private void Move()
