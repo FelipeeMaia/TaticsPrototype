@@ -4,7 +4,7 @@ A 3D turn-based tactics prototype built in Unity and C#. The prototype explores 
 
 [Play the WebGL demo on itch.io](https://brisantino.itch.io/tactics-prototype)
 
-![A turn in Tactics Prototype, from planning to execution](docs/tactics.gif)
+![A turn in Tactics Prototype, from planning to execution](docs/tactics.gif.gif)
 
 ## How to play
 
